@@ -1,0 +1,123 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --parchment: #fef3e8;
+  --cream: #fffcf8;
+  --rose-dust: #e8a598;
+  --sage: #9dc4b0;
+  --terracotta: #c97b5c;
+  --espresso: #2d1b13;
+  --peach: #f0ddd0;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--cream);
+  color: var(--espresso);
+  font-family: var(--font-nunito), system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  min-height: 100vh;
+  font-size: 1rem;
+}
+
+/* Subtle paper texture */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='400'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='400' height='400' filter='url(%23noise)' opacity='0.035'/%3E%3C/svg%3E");
+  pointer-events: none;
+  z-index: 0;
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--font-cormorant), Georgia, serif;
+  font-weight: 500;
+  line-height: 1.08;
+  letter-spacing: -0.01em;
+}
+
+p {
+  line-height: 1.9;
+}
+
+/* Staggered product card entrance */
+.product-card {
+  opacity: 0;
+  animation: fadeUp 0.55s ease forwards;
+}
+
+.product-card:nth-child(1) { animation-delay: 0.05s; }
+.product-card:nth-child(2) { animation-delay: 0.15s; }
+.product-card:nth-child(3) { animation-delay: 0.25s; }
+.product-card:nth-child(4) { animation-delay: 0.35s; }
+.product-card:nth-child(5) { animation-delay: 0.45s; }
+.product-card:nth-child(6) { animation-delay: 0.55s; }
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(22px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: var(--parchment); }
+::-webkit-scrollbar-thumb { background: var(--peach); border-radius: 99px; }
+::-webkit-scrollbar-thumb:hover { background: var(--rose-dust); }
+
+::selection { background: #f5d5ce; color: var(--espresso); }
+
+/* ── Consistent focus ring for accessibility ── */
+input:focus-visible,
+textarea:focus-visible,
+button:focus-visible,
+a:focus-visible {
+  outline: 2px solid var(--terracotta);
+  outline-offset: 2px;
+}
+
+/* ── Consistent input styling ── */
+@layer components {
+  .input-field {
+    @apply w-full px-4 py-3.5 border-[1.5px] border-espresso/10 rounded-xl text-sm bg-white text-espresso
+           placeholder-mocha/30 outline-none transition-all duration-200;
+  }
+  .input-field:focus {
+    @apply border-terracotta/50 ring-2 ring-terracotta/10;
+  }
+
+  /* Primary button — terracotta with glow */
+  .btn-primary {
+    @apply bg-terracotta text-cream rounded-xl text-sm font-medium tracking-wide shadow-btn
+           hover:shadow-btn-hover hover:-translate-y-0.5 active:translate-y-0
+           transition-all duration-200;
+  }
+
+  /* Dark primary — espresso for purchase actions */
+  .btn-espresso {
+    @apply bg-espresso text-cream rounded-xl text-sm font-medium tracking-wide
+           hover:opacity-90 hover:-translate-y-0.5 active:translate-y-0
+           transition-all duration-200;
+  }
+
+  /* Secondary / outline button */
+  .btn-secondary {
+    @apply border border-terracotta/30 text-terracotta rounded-xl text-sm font-medium
+           hover:bg-terracotta/8 hover:border-terracotta/60
+           transition-all duration-200;
+  }
+}
